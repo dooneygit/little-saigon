@@ -60,9 +60,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body
-        className={`${cormorant.variable} ${inter.variable} overflow-x-hidden pb-[4.75rem] antialiased sm:pb-0`}
+        className="overflow-x-hidden pb-[4.75rem] antialiased sm:pb-0"
       >
         <a
           href="#main"

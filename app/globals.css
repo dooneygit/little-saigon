@@ -15,7 +15,7 @@
   /* Ink */
   --color-ink: #1b1a17;
   --color-ink-soft: #57544c;
-  --color-ink-faint: #8a867c;
+  --color-ink-faint: #6d6a61;
 
   /* Hairlines */
   --color-line: #e4ded2;
@@ -37,9 +37,13 @@
   --font-knewave: knewave;
 }
 
+/* Re-declared outside @theme: Tailwind only emits theme variables that a
+   utility class references, and these are read by hand-written CSS below. */
 :root {
-  --background: var(--color-paper);
-  --foreground: var(--color-ink);
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --background: #faf8f4;
+  --foreground: #1b1a17;
 }
 
 @layer base {
@@ -49,20 +53,20 @@
   }
 
   body {
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: var(--color-celadon-wash);
-    color: var(--color-ink);
+    background: #eef2ee;
+    color: #1b1a17;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-celadon-deep);
+    outline: 2px solid #5c7a68;
     outline-offset: 3px;
     border-radius: 2px;
   }

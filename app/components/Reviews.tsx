@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { REVIEWS, type Review } from "../lib/reviews";
 
 function Stars({ rating }: { rating: number }) {
@@ -63,18 +62,7 @@ export default function Reviews() {
 
   return (
     <div>
-      <div className="flex items-center gap-2.5">
-        <Image
-          src="/images/google_reviews.webp"
-          alt="Google"
-          width={80}
-          height={27}
-          className="h-5 w-auto object-contain"
-        />
-        <span className="text-sm text-ink-soft">reviews, in our guests’ own words</span>
-      </div>
-
-      <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((review) => (
           <li key={review.id} className="animate-[riseIn_0.5s_ease-out_both]">
             <Card review={review} />

@@ -103,11 +103,11 @@ export default function Home() {
               relaxing, and joyful experience. We prioritize hygiene, comfort, and style
               to help you leave refreshed and confident.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <BookButton size="lg" />
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <BookButton size="lg" className="w-full sm:w-auto" />
               <Link
                 href="/services"
-                className="inline-flex items-center justify-center rounded-full border border-ink/25 px-7 py-3.5 text-[0.9375rem] font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
+                className="inline-flex w-full items-center justify-center rounded-full border border-ink/25 px-7 py-3.5 text-[0.9375rem] font-medium text-ink transition-colors hover:bg-ink hover:text-paper sm:w-auto"
               >
                 Services &amp; prices
               </Link>
@@ -146,7 +146,7 @@ export default function Home() {
           ].map((line) => (
             <li key={line} className="flex items-start gap-3">
               <LotusMark className="mt-1.5 h-3 w-auto flex-shrink-0 text-celadon" />
-              <span className="font-display text-xl font-medium leading-snug text-ink">
+              <span className="font-display text-xl font-medium leading-snug text-ink sm:max-w-[20ch]">
                 {line}
               </span>
             </li>
@@ -179,7 +179,7 @@ export default function Home() {
                 {block.items.map(([name, price]) => (
                   <div key={name} className="flex items-baseline justify-between gap-4 py-3.5">
                     <dt className="text-sm tracking-wide text-ink-soft">{name}</dt>
-                    <dd className="font-display text-xl font-medium tabular-nums text-ink">
+                    <dd className="font-display text-xl font-medium lining-nums tabular-nums text-ink">
                       {price}
                     </dd>
                   </div>
@@ -206,19 +206,13 @@ export default function Home() {
       </section>
 
       {/* --------------------------------------------------------- Gallery */}
-      <section className="mt-20 lg:mt-28">
-        <div className="mx-auto max-w-6xl px-5 lg:px-8">
-          <h2 className="display-xl text-[2rem] text-ink sm:text-[2.5rem]">
-            Gallery
-          </h2>
-        </div>
-        <ul className="mt-8 grid grid-cols-2 gap-1 px-1 sm:gap-1.5 sm:px-1.5 lg:grid-cols-4">
-          {GALLERY.map((photo, i) => (
+      <section className="mx-auto mt-20 max-w-6xl px-5 lg:mt-28 lg:px-8">
+        <h2 className="display-xl text-[2rem] text-ink sm:text-[2.5rem]">Gallery</h2>
+        <ul className="mt-8 grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-3">
+          {GALLERY.map((photo) => (
             <li
               key={photo.src}
-              className={`relative overflow-hidden ${
-                i === 0 ? "col-span-2 aspect-[4/3] lg:col-span-2" : "aspect-square"
-              }`}
+              className="relative aspect-[4/5] overflow-hidden rounded-sm bg-paper-deep"
             >
               <Image
                 src={photo.src}
@@ -230,7 +224,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <p className="mx-auto mt-4 max-w-6xl px-5 text-sm text-ink-faint lg:px-8">
+        <p className="mt-4 text-sm text-ink-faint">
           More of our work on{" "}
           <a
             href={SITE.instagram}
@@ -246,9 +240,16 @@ export default function Home() {
 
       {/* --------------------------------------------------------- Reviews */}
       <section className="mx-auto mt-20 max-w-6xl px-5 lg:mt-28 lg:px-8">
-        <h2 className="display-xl text-[2rem] text-ink sm:text-[2.5rem]">
-          Reviews
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="display-xl text-[2rem] text-ink sm:text-[2.5rem]">Reviews</h2>
+          <Image
+            src="/images/google_reviews.webp"
+            alt="Google"
+            width={1280}
+            height={433}
+            className="h-5 w-auto object-contain"
+          />
+        </div>
         <div className="mt-8">
           <Reviews />
         </div>
@@ -267,7 +268,7 @@ export default function Home() {
                 <div key={day} className="flex items-baseline justify-between gap-4 py-3">
                   <dt className="text-ink-soft">{day}</dt>
                   <dd
-                    className={`tabular-nums ${
+                    className={`lining-nums tabular-nums ${
                       time === "CLOSED" ? "text-ink-faint" : "text-ink"
                     }`}
                   >

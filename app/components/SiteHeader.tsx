@@ -94,7 +94,9 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <BookButton size="sm" className="hidden sm:inline-flex" />
+          <span className="hidden sm:block">
+            <BookButton size="sm" />
+          </span>
           <a
             href={SITE.phoneHref}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-ink hover:text-paper sm:hidden"
