@@ -1,6 +1,4 @@
 import React from "react";
-import NavBar from "../components/NavBar";
-import Footer from "../components/Footer";
 
 export const metadata = {
   title: "Special Offers & Promotions | Little Saigon Nails Hamilton",
@@ -37,8 +35,7 @@ export const metadata = {
 export default function Promotions() {
   return (
     <div className="overflow-x-hidden">
-      <NavBar />
-      <main className="pt-[11rem] sm:pt-[13rem] min-h-screen flex flex-col items-center mb-16 px-4 sm:px-6 md:px-8 animate-[fadeIn_1s_ease-out_forwards]">
+      <section className="min-h-screen flex flex-col items-center pt-10 mb-16 px-4 sm:px-6 md:px-8 animate-[fadeIn_1s_ease-out_forwards]">
         <div className="relative w-full max-w-6xl min-w-0 min-h-screen">
           <div
             className="absolute inset-0 bg-cover bg-center blur-[4px]"
@@ -57,8 +54,7 @@ export default function Promotions() {
             </div>
           </div>
         </div>
-      </main>
-      <Footer />
+      </section>
     </div>
   );
 }

@@ -1,34 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ---------------------------------------------------------------
+   Little Saigon Nails & Spa — design tokens
+   Editorial, calm, modern. The only cultural notes are a rice-paper
+   warmth in the surfaces and a faint celadon used for line details.
+   --------------------------------------------------------------- */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-knewave: knewave;
-  --font-kaushan: kaushan;
+@theme {
+  /* Surfaces: warm rice-paper neutrals */
+  --color-paper: #faf8f4;
+  --color-paper-raised: #ffffff;
+  --color-paper-deep: #f1ece3;
+
+  /* Ink */
+  --color-ink: #1b1a17;
+  --color-ink-soft: #57544c;
+  --color-ink-faint: #8a867c;
+
+  /* Hairlines */
+  --color-line: #e4ded2;
+  --color-line-strong: #cfc7b8;
+
+  /* Celadon — the quiet undertone */
+  --color-celadon: #93ab9c;
+  --color-celadon-deep: #5c7a68;
+  --color-celadon-wash: #eef2ee;
+
+  /* Type */
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Legacy faces still used by pages not yet redesigned */
   --font-markazi: markazi;
+  --font-kaushan: kaushan;
   --font-roboto: roboto;
+  --font-knewave: knewave;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #ffffff;
-    --foreground: #ededed;
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-celadon-wash);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-celadon-deep);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 
+/* Small caps label used for section eyebrows */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- Legacy webfonts (kept for pages not yet redesigned) --- */
 @font-face {
   font-family: knewave;
   font-style: normal;
@@ -49,7 +127,7 @@ body {
   font-family: markazi;
   font-style: normal;
   font-weight: 200 700;
-  font-display: swap; 
+  font-display: swap;
   src: url("/fonts/Markazi.ttf");
 }
 
@@ -57,11 +135,6 @@ body {
   font-family: roboto;
   font-style: normal;
   font-weight: 200;
-  font-display: swap; 
+  font-display: swap;
   src: url("/fonts/Roboto.ttf");
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }

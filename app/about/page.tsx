@@ -1,6 +1,4 @@
 import React from "react";
-import NavBar from "../components/NavBar";
-import Footer from "../components/Footer";
 import Image from "next/image";
 
 export const metadata = {
@@ -34,8 +32,7 @@ export const metadata = {
 export default function About() {
   return (
     <div className="overflow-x-hidden">
-      <NavBar />
-      <main className="pt-[10rem] min-h-screen flex flex-col animate-[fadeIn_1s_ease-out_forwards]">
+      <section className="min-h-screen flex flex-col animate-[fadeIn_1s_ease-out_forwards]">
         <section className="relative w-full">
           <div
             className="w-full h-[20rem] bg-center bg-cover flex items-center justify-center"
@@ -103,8 +100,7 @@ export default function About() {
             </p>
           </div>
         </section>
-      </main>
-      <Footer />
+      </section>
     </div>
   );
 }

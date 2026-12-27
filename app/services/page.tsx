@@ -1,6 +1,4 @@
 import React from "react";
-import NavBar from "../components/NavBar";
-import Footer from "../components/Footer";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -41,8 +39,7 @@ export const metadata = {
 export default function Services() {
   return (
     <div className="overflow-x-hidden">
-      <NavBar />
-      <main className="pt-[10rem] sm:pt-[13rem] min-h-screen flex flex-col items-center mb-16 px-4 sm:px-6 md:px-8 animate-[fadeIn_1s_ease-out_forwards]">
+      <section className="min-h-screen flex flex-col items-center pt-10 mb-16 px-4 sm:px-6 md:px-8 animate-[fadeIn_1s_ease-out_forwards]">
         <div className="p-4 w-full max-w-6xl space-y-6">
           <div className="bg-zinc-800 p-6 rounded-xl flex flex-col items-center w-[70%] font-markazi text-white text-[2.5rem] sm:text-[3rem] md:text-[4rem] mx-auto">
             SERVICES
@@ -259,8 +256,7 @@ export default function Services() {
 </div>
 
       </div>
-      </main>
-      <Footer />
+      </section>
     </div>
   );
 }
