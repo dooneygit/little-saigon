@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import CallBar from "./components/CallBar";
+import StructuredData from "./components/StructuredData";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -76,6 +77,7 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <CallBar />
+        <StructuredData />
         <Analytics />
       </body>
     </html>
