@@ -26,15 +26,27 @@ export default function Hero() {
         </div>
       </section>
 
-      <div className="relative aspect-[4/5] w-full bg-shade-300 dsk:aspect-[21/9]">
-        <Image
-          src="/images/nail-salon-interior.jpeg"
-          alt={`Inside ${site.name} in ${site.neighbourhood}`}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+      <div className="grid w-full grid-cols-2">
+        <div className="relative aspect-[4/5] bg-shade-300 dsk:aspect-[7/6]">
+          <Image
+            src="/images/little-saigon-nails-station.webp"
+            alt={`Manicure stations and polish wall at ${site.name}`}
+            fill
+            priority
+            sizes="50vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="relative aspect-[4/5] bg-shade-300 dsk:aspect-[7/6]">
+          <Image
+            src="/images/little-saigon-spa-station.webp"
+            alt={`Pedicure spa chairs at ${site.name}`}
+            fill
+            priority
+            sizes="50vw"
+            className="object-cover"
+          />
+        </div>
       </div>
     </>
   );
