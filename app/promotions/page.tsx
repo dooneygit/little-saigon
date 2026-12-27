@@ -56,19 +56,20 @@ export default function Promotions() {
         intro="Coming in with friends or family? Call ahead to book an appointment and the group saves."
       />
 
-      <div className="relative aspect-[4/5] w-full bg-blush-muted dsk:aspect-[21/9]">
-        <Image
-          src="/images/promotion-deals.avif"
-          alt="Spa treatment at Little Saigon Nails & Spa"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
+      <section className="relative flex aspect-[4/5] w-full items-center bg-blush-muted px-3 py-12 dsk:aspect-[21/9] dsk:px-12 dsk:py-18">
+        <div className="absolute inset-0 overflow-hidden">
+          {/* Scaled up so the blur's soft edges fall outside the frame */}
+          <Image
+            src="/images/promotion-deals.avif"
+            alt="Spa treatment at Little Saigon Nails & Spa"
+            fill
+            priority
+            sizes="100vw"
+            className="scale-105 object-cover blur-[4px]"
+          />
+        </div>
 
-      <section className="px-3 pt-22 pb-22 dsk:px-12 dsk:pt-32 dsk:pb-32">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-14 bg-ink px-6 py-12 text-paper dsk:px-20 dsk:py-22">
+        <div className="relative mx-auto flex w-full max-w-[1240px] flex-col gap-14 bg-ink px-6 py-12 text-paper dsk:px-20 dsk:py-22">
           <div className="grid grid-cols-1 gap-x-16 gap-y-12 dsk:grid-cols-2">
             {offers.map((offer) => (
               <div key={offer.title}>
