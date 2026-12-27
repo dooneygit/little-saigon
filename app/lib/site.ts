@@ -35,15 +35,15 @@ export const hours: Hours[] = [
 export const hoursInWeekOrder: Hours[] = [...hours.slice(1), hours[0]];
 
 export const navLinks = [
-  { href: "/#prices", label: "Prices" },
-  { href: "/#gallery", label: "Gallery" },
-  { href: "/#reviews", label: "Reviews" },
-  { href: "/#visit", label: "Visit" },
+  { href: "/services", label: "Services" },
+  { href: "/promotions", label: "Promotions" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export const pageLinks = [
   { href: "/about", label: "About" },
-  { href: "/services", label: "Full menu" },
+  { href: "/services", label: "Services" },
   { href: "/services/kids", label: "Kids" },
   { href: "/promotions", label: "Promotions" },
   { href: "/contact", label: "Contact" },
