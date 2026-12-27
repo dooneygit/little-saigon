@@ -1,3 +1,4 @@
+import { PiFacebookLogo } from "react-icons/pi";
 import Button from "../ui/Button";
 import { hoursInWeekOrder, site } from "../../lib/site";
 
@@ -57,6 +58,7 @@ export default function Visit() {
               rel="noopener noreferrer"
               className="navl"
             >
+              <PiFacebookLogo aria-hidden="true" className="mr-1.5" />
               Message us on Facebook
             </a>
           </div>

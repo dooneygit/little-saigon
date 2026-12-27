@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PiFacebookLogo, PiInstagramLogo } from "react-icons/pi";
 import { pageLinks, site } from "../lib/site";
 
 export default function SiteFooter() {
@@ -24,16 +25,18 @@ export default function SiteFooter() {
             href={site.socials.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:underline"
+            className="inline-flex items-center gap-1.5 hover:underline"
           >
+            <PiFacebookLogo aria-hidden="true" />
             Facebook
           </a>
           <a
             href={site.socials.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:underline"
+            className="inline-flex items-center gap-1.5 hover:underline"
           >
+            <PiInstagramLogo aria-hidden="true" />
             Instagram
           </a>
         </span>
