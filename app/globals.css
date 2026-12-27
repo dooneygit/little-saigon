@@ -119,7 +119,7 @@
   .display-1 {
     font-family: var(--font-display);
     font-weight: 300;
-    font-size: clamp(60px, 9.4vw, 140px);
+    font-size: clamp(50px, 7vw, 104px);
     line-height: 1.02;
     letter-spacing: -0.035em;
   }

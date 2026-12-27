@@ -49,13 +49,15 @@ export const metadata = {
 export default function Home() {
   return (
     <PageShell>
-      <Hero />
-      <FactsBand />
-      <Prices />
-      <Gallery />
-      <OurCare />
-      <Reviews />
-      <Visit />
+      <div className="[zoom:0.8]">
+        <Hero />
+        <FactsBand />
+        <Prices />
+        <Gallery />
+        <OurCare />
+        <Reviews />
+        <Visit />
+      </div>
     </PageShell>
   );
 }
