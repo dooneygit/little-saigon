@@ -1,7 +1,11 @@
-import Image from "next/image";
-import NavBar from "./components/NavBar";
-import Footer from "./components/Footer";
-import ReviewCarousel from "./components/ReviewCarousel";
+import PageShell from "./components/PageShell";
+import Hero from "./components/sections/Hero";
+import FactsBand from "./components/sections/FactsBand";
+import Prices from "./components/sections/Prices";
+import Gallery from "./components/sections/Gallery";
+import OurCare from "./components/sections/OurCare";
+import Reviews from "./components/sections/Reviews";
+import Visit from "./components/sections/Visit";
 
 export const metadata = {
   title: "Little Saigon Nails & Spa | Hamilton's Best Nail Salon",
@@ -44,58 +48,16 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <div className="overflow-x-hidden">
-      <NavBar />
-
-      <main className="pt-[10rem] sm:pt-[12rem] min-h-screen flex flex-col animate-[fadeIn_1s_ease-out_forwards]">
-        <div className="flex flex-col lg:flex-row w-full">
-          <section className="relative flex-1 min-w-0 flex items-center justify-center px-4 py-12 sm:px-6 sm:py-16 lg:p-16 overflow-hidden">
-            <div
-              className="absolute inset-0 bg-cover bg-center blur-sm"
-              style={{ backgroundImage: "url('/images/nail-polish.jpg')" }}
-              aria-hidden="true"
-            />
-            <div className="relative z-40 max-w-4xl w-full text-white text-center border-4 border-white px-6 py-10 sm:px-10 sm:py-14 lg:p-16">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-markazi leading-tight mb-4 break-words">
-                More than a Nail Salon, we <span className="italic">Care.</span>
-              </h1>
-              <p className="text-base sm:text-lg md:text-xl font-roboto break-words">
-                Little Saigon Nails & Spa is family-owned and dedicated to a clean, relaxing, and joyful experience. We prioritize hygiene, comfort, and style to help you leave refreshed and confident.
-              </p>
-            </div>
-          </section>
-
-          <section className="relative flex-1 min-w-0 min-h-[300px] overflow-hidden">
-            <Image
-              src="/images/nail-salon-interior.jpeg"
-              alt="Interior of Little Saigon Nails & Spa, Hamilton"
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              priority
-            />
-          </section>
-        </div>
-
-        <section className="w-full bg-white px-4 py-12 sm:px-8 md:px-16 overflow-hidden">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <Image
-              src="/images/google_reviews.webp"
-              alt="Google"
-              width={96}
-              height={32}
-              className="object-contain"
-            />
-            <h2 className="text-2xl sm:text-3xl font-markazi text-black">
-              Reviews
-            </h2>
-          </div>
-
-          <ReviewCarousel />
-        </section>
-      </main>
-
-      <Footer />
-    </div>
+    <PageShell>
+      <div className="[zoom:0.8]">
+        <Hero />
+        <FactsBand />
+        <Prices />
+        <Gallery />
+        <OurCare />
+        <Reviews />
+        <Visit />
+      </div>
+    </PageShell>
   );
 }

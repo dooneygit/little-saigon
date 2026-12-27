@@ -1,6 +1,9 @@
 import React from "react";
-import NavBar from "../components/NavBar";
-import Footer from "../components/Footer";
+import Image from "next/image";
+import PageShell from "../components/PageShell";
+import PageHeader from "../components/PageHeader";
+import Button from "../components/ui/Button";
+import { site } from "../lib/site";
 
 export const metadata = {
   title: "Special Offers & Promotions | Little Saigon Nails Hamilton",
@@ -34,31 +37,58 @@ export const metadata = {
   },
 };
 
+const offers = [
+  {
+    title: "Birthday parties and wedding groups",
+    detail: "10% off the whole group.",
+  },
+  {
+    title: "Groups of three or more",
+    detail: "10% off for everyone booked together.",
+  },
+];
+
 export default function Promotions() {
   return (
-    <div className="overflow-x-hidden">
-      <NavBar />
-      <main className="pt-[11rem] sm:pt-[13rem] min-h-screen flex flex-col items-center mb-16 px-4 sm:px-6 md:px-8 animate-[fadeIn_1s_ease-out_forwards]">
-        <div className="relative w-full max-w-6xl min-w-0 min-h-screen">
-          <div
-            className="absolute inset-0 bg-cover bg-center blur-[4px]"
-            style={{ backgroundImage: "url('/images/promotion-deals.avif')" }}
+    <PageShell>
+      <PageHeader
+        title="Promotions"
+        intro="Coming in with friends or family? Call ahead to book an appointment and the group saves."
+      />
+
+      <section className="relative flex aspect-[4/5] w-full items-center bg-blush-muted px-3 py-12 dsk:aspect-[21/9] dsk:px-12 dsk:py-18">
+        <div className="absolute inset-0 overflow-hidden">
+          {/* Scaled up so the blur's soft edges fall outside the frame */}
+          <Image
+            src="/images/promotion-deals.avif"
+            alt="Spa treatment at Little Saigon Nails & Spa"
+            fill
+            priority
+            sizes="100vw"
+            className="scale-105 object-cover blur-[4px]"
           />
-          <div className="relative z-10 flex justify-center py-12">
-            <div className="relative bg-rose-50 w-[90%] sm:w-[80%] lg:w-[60%] min-w-0 flex flex-col items-center p-6 sm:p-8 md:p-10 rounded-xl shadow-xl">
-              <h1 className="font-markazi text-pink-900 text-[2.5rem] sm:text-[3rem] lg:text-[4rem] text-center break-words">
-                PROMOTIONS
-              </h1>
-              <ul className="text-[1.8rem] sm:text-[2.2rem] font-markazi text-pink-300 text-center space-y-4 mt-6 break-words">
-                <li>10% OFF FOR BIRTHDAY PARTIES OR WEDDING GROUPS.</li>
-                <li>10% OFF FOR GROUP OF 3 OR MORE</li>
-                <li className="text-[1.6rem] text-pink-900">(CALL IN ADVANCE TO BOOK AN APPOINTMENT)</li>
-              </ul>
-            </div>
+        </div>
+
+        <div className="relative mx-auto flex w-full max-w-[1240px] flex-col gap-14 bg-ink px-6 py-12 text-paper dsk:px-20 dsk:py-22">
+          <div className="grid grid-cols-1 gap-x-16 gap-y-12 dsk:grid-cols-2">
+            {offers.map((offer) => (
+              <div key={offer.title}>
+                <h2 className="display-3 mb-3 text-blush">{offer.title}</h2>
+                <p className="text-[20px]">{offer.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Button href={site.bookingHref} variant="invert">
+              Call to book
+            </Button>
+            <p className="text-shade-300">
+              Call in advance so we can set aside enough seats.
+            </p>
           </div>
         </div>
-      </main>
-      <Footer />
-    </div>
+      </section>
+    </PageShell>
   );
 }
