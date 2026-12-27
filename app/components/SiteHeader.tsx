@@ -6,7 +6,7 @@ export default function SiteHeader() {
   return (
     <header
       className="
-        z-[6] flex flex-wrap items-center justify-between gap-x-8 gap-y-0
+        z-[6] flex flex-wrap items-center justify-between gap-x-3 gap-y-0
         bg-ink px-5 py-2.5 text-paper
         dsk:sticky dsk:top-0 dsk:grid dsk:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]
         dsk:gap-8 dsk:px-12 dsk:py-3.5
@@ -28,12 +28,12 @@ export default function SiteHeader() {
 
       <Link
         href="/"
-        className="navl whitespace-nowrap font-display text-[18px] leading-none dsk:text-[28px]"
+        className="navl whitespace-nowrap font-display text-[17px] leading-none dsk:text-[28px]"
       >
         {site.name}
       </Link>
 
-      <div className="flex items-center justify-end gap-7">
+      <div className="flex shrink-0 items-center justify-end gap-7">
         <a href={site.phoneHref} className="navl font-bold whitespace-nowrap">
           {site.phone}
         </a>
