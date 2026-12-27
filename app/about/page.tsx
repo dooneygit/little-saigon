@@ -46,7 +46,6 @@ export default function About() {
           src="/images/store.jpg"
           alt="The Little Saigon Nails & Spa storefront on Mall Rd, Hamilton"
           fill
-          priority
           sizes="100vw"
           className="object-cover"
         />
