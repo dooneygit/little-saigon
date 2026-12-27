@@ -61,29 +61,29 @@ export default function Services() {
 
       <section
         aria-label="Complimentary drinks"
-        className="bg-wine px-5 text-paper dsk:px-0"
+        className="px-3 dsk:px-12"
       >
-        <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-5 py-[30px] text-center">
+        <div className="mx-auto flex max-w-[760px] flex-col items-center gap-5 bg-wine px-6 py-8 text-center text-paper dsk:px-12">
           <p>
             Complimentary tea, pop, water and coffee while you are in the chair.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="grid w-full max-w-[392px] grid-cols-3 gap-3 dsk:gap-4">
             {drinks.map((drink) => (
               <div
                 key={drink.src}
-                className="relative aspect-square w-[88px] overflow-hidden"
+                className="relative aspect-square overflow-hidden"
               >
                 <Image
                   src={drink.src}
                   alt={drink.alt}
                   fill
-                  sizes="88px"
+                  sizes="120px"
                   className="object-cover"
                 />
               </div>
             ))}
           </div>
-          <p className="text-[16px]">
+          <p>
             Looking for kids&rsquo; pricing?{" "}
             <Link href="/services/kids" className="underline underline-offset-4">
               See the kids menu
@@ -93,7 +93,7 @@ export default function Services() {
         </div>
       </section>
 
-      <MenuCard title="Nails" groups={adultMenu} />
+      <MenuCard title="Nails" groups={adultMenu} spacing="pt-10 dsk:pt-14" />
       <MenuCard title="Combos and spa" groups={comboMenu} />
       <MenuCard
         title="Designs and removal"

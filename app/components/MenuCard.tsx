@@ -8,14 +8,17 @@ export default function MenuCard({
   note,
   groups,
   columns = 3,
+  spacing = "pt-22 dsk:pt-32",
 }: {
   title: string;
   note?: ReactNode;
   groups: PriceGroup[];
   columns?: 2 | 3;
+  /** Top padding classes, the gap above the card. */
+  spacing?: string;
 }) {
   return (
-    <section className="px-3 pt-22 dsk:px-12 dsk:pt-32">
+    <section className={`px-3 dsk:px-12 ${spacing}`}>
       <div className="mx-auto flex max-w-[1240px] flex-col gap-14 bg-ink px-6 py-12 text-paper dsk:px-20 dsk:py-22">
         <div className="flex flex-col items-center gap-3 text-center">
           <h2 className="display-2">{title}</h2>
