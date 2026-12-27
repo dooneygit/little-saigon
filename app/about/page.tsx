@@ -41,13 +41,14 @@ export default function About() {
         intro="At Little Saigon Nails & Spa in Hamilton, Ontario, we’re more than just beauty — we’re family. As a family-owned and operated nail salon, we’re committed to creating a warm, welcoming environment where you can relax, recharge, and feel your best."
       />
 
-      <div className="relative aspect-[4/5] w-full bg-shade-300 dsk:aspect-[21/9]">
+      <div className="mx-auto w-full max-w-[920px] px-5 dsk:px-12">
         <Image
           src="/images/store.jpg"
           alt="The Little Saigon Nails & Spa storefront on Mall Rd, Hamilton"
-          fill
-          sizes="100vw"
-          className="object-cover"
+          width={2174}
+          height={1223}
+          sizes="(min-width: 920px) 824px, 100vw"
+          className="h-auto w-full"
         />
       </div>
 
@@ -80,16 +81,15 @@ export default function About() {
         </div>
       </section>
 
-      <section className="pt-22 dsk:pt-32">
-        <div className="relative aspect-square w-full bg-blush-muted dsk:aspect-[21/9]">
-          <Image
-            src="/images/french-tips.jpg"
-            alt="French tip nails done at Little Saigon Nails & Spa"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
+      <section className="mx-auto w-full max-w-[920px] px-5 pt-22 dsk:px-12 dsk:pt-32">
+        <Image
+          src="/images/french-tips.jpg"
+          alt="French tip nails done at Little Saigon Nails & Spa"
+          width={2268}
+          height={2268}
+          sizes="(min-width: 920px) 824px, 100vw"
+          className="h-auto w-full"
+        />
       </section>
 
       <section className="mx-auto flex max-w-[920px] flex-col items-center gap-8 px-5 pt-22 pb-22 text-center dsk:px-12 dsk:pt-32 dsk:pb-32">
