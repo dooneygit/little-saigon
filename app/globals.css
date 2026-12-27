@@ -1,67 +1,150 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Palette — from the White Lacquer design reference */
+  --color-ink: #18181b;
+  --color-paper: #ffffff;
+  --color-wine: #682523;
+  --color-wine-dark: #4f1a19;
+  --color-blush: #e6bdb6;
+  --color-blush-muted: #dcc9c5;
+  --color-line-strong: #3f3f46;
+  --color-line-mid: #52525b;
+  --color-line-soft: #d4d4d8;
+  --color-muted: #52525b;
+  --color-muted-invert: #a1a1aa;
+  --color-shade-100: #f4f4f5;
+  --color-shade-200: #e4e4e7;
+  --color-shade-300: #d4d4d8;
+
+  --font-display: var(--font-josefin), Futura, sans-serif;
+  --font-body: var(--font-mulish), Arial, sans-serif;
+
+  /* The design switches layout at 760px */
+  --breakpoint-dsk: 761px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-knewave: knewave;
-  --font-kaushan: kaushan;
-  --font-markazi: markazi;
-  --font-roboto: roboto;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #ffffff;
-    --foreground: #ededed;
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  figure,
+  blockquote {
+    margin: 0;
+  }
+
+  blockquote {
+    text-wrap: balance;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@layer components {
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 0 30px;
+    box-sizing: border-box;
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
 
-@font-face {
-  font-family: knewave;
-  font-style: normal;
-  font-weight: 200 700;
-  font-display: swap;
-  src: url("/fonts/Knewave-Regular.ttf");
-}
+  .btn-solid,
+  .btn-solid:hover {
+    background: var(--color-wine);
+    color: var(--color-paper);
+  }
+  .btn-solid:hover {
+    background: var(--color-wine-dark);
+  }
 
-@font-face {
-  font-family: kaushan;
-  font-style: normal;
-  font-weight: 200 700;
-  font-display: swap;
-  src: url("/fonts/KaushanScript.ttf");
-}
+  .btn-line {
+    border: 1px solid var(--color-ink);
+  }
+  .btn-line:hover {
+    background: var(--color-shade-100);
+  }
 
-@font-face {
-  font-family: markazi;
-  font-style: normal;
-  font-weight: 200 700;
-  font-display: swap; 
-  src: url("/fonts/Markazi.ttf");
-}
+  .btn-invert,
+  .btn-invert:hover {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .btn-invert:hover {
+    background: var(--color-shade-200);
+  }
 
-@font-face {
-  font-family: roboto;
-  font-style: normal;
-  font-weight: 200;
-  font-display: swap; 
-  src: url("/fonts/Roboto.ttf");
+  /* Nav / inline links */
+  .navl {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .navl:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  /* Display type */
+  .display-1 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(60px, 9.4vw, 140px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .display-2 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(42px, 5vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .display-3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.2;
+  }
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
