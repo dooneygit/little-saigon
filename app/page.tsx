@@ -2,7 +2,6 @@ import PageShell from "./components/PageShell";
 import Hero from "./components/sections/Hero";
 import FactsBand from "./components/sections/FactsBand";
 import Prices from "./components/sections/Prices";
-import Gallery from "./components/sections/Gallery";
 import OurCare from "./components/sections/OurCare";
 import Reviews from "./components/sections/Reviews";
 import Visit from "./components/sections/Visit";
@@ -53,7 +52,6 @@ export default function Home() {
         <Hero />
         <FactsBand />
         <Prices />
-        <Gallery />
         <OurCare />
         <Reviews />
         <Visit />
