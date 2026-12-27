@@ -1,3 +1,6 @@
+import type { IconType } from "react-icons";
+import { PiChatCircleDots, PiGift, PiHeart, PiSparkle } from "react-icons/pi";
+
 export const site = {
   name: "Little Saigon Nails & Spa",
   shortName: "Little Saigon",
@@ -34,11 +37,11 @@ export const hours: Hours[] = [
 /** Monday first, the order the design lists them in. */
 export const hoursInWeekOrder: Hours[] = [...hours.slice(1), hours[0]];
 
-export const navLinks = [
-  { href: "/services", label: "Services" },
-  { href: "/promotions", label: "Promotions" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+export const navLinks: { href: string; label: string; icon: IconType }[] = [
+  { href: "/services", label: "Services", icon: PiSparkle },
+  { href: "/promotions", label: "Promotions", icon: PiGift },
+  { href: "/about", label: "About", icon: PiHeart },
+  { href: "/contact", label: "Contact", icon: PiChatCircleDots },
 ];
 
 export const pageLinks = [

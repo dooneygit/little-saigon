@@ -11,16 +11,16 @@ export default function Hero() {
         <h1 className="display-1">
           More than a nail salon, we&nbsp;care.
         </h1>
-        <p className="max-w-[560px] text-[20px]">
+        <p className="max-w-[840px] text-[23px] dsk:text-[26px]">
           Manicures, pedicures, waxing and spa care at {site.name} on{" "}
           {site.street} in {site.neighbourhood}. Walk in, or call and talk to
           us.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
-          <Button href={site.bookingHref} variant="solid">
+          <Button href={site.bookingHref} variant="solid" className="min-h-18 px-10 text-[22px]">
             Book a visit
           </Button>
-          <Button href={site.phoneHref} variant="line">
+          <Button href={site.phoneHref} variant="line" className="min-h-18 px-10 text-[22px]">
             Call {site.phone}
           </Button>
         </div>

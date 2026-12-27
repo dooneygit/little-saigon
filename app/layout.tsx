@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Josefin_Sans, Mulish } from "next/font/google";
+import { Josefin_Sans, Kaushan_Script, Mulish } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
 
@@ -14,6 +14,13 @@ const mulish = Mulish({
   variable: "--font-mulish",
   subsets: ["latin"],
   weight: ["400", "600", "700"],
+  display: "swap",
+});
+
+const kaushan = Kaushan_Script({
+  variable: "--font-kaushan",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -57,7 +64,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${josefin.variable} ${mulish.variable}`}>
+    <html lang="en" className={`${josefin.variable} ${mulish.variable} ${kaushan.variable}`}>
       <body className="antialiased overflow-x-hidden">
         {children}
         <Analytics />

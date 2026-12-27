@@ -19,6 +19,7 @@
 
   --font-display: var(--font-josefin), Futura, sans-serif;
   --font-body: var(--font-mulish), Arial, sans-serif;
+  --font-script: var(--font-kaushan), cursive;
 
   /* The design switches layout at 760px */
   --breakpoint-dsk: 761px;
@@ -27,7 +28,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 156px;
   }
 
   body {
@@ -119,7 +120,7 @@
   .display-1 {
     font-family: var(--font-display);
     font-weight: 300;
-    font-size: clamp(50px, 7vw, 104px);
+    font-size: clamp(48px, 6vw, 88px);
     line-height: 1.02;
     letter-spacing: -0.035em;
   }

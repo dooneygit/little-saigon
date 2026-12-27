@@ -4,7 +4,7 @@ import { priceGroups } from "../../data/prices";
 
 export default function Prices() {
   return (
-    <div id="prices">
+    <div id="prices" className="[zoom:1.125]">
       <MenuCard
         title="Services and prices"
         note={
